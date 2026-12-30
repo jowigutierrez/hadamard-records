@@ -1,0 +1,13 @@
+# Recomputes the three determinants after every change. The badge in the README shows the result.
+name: verify
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 verify.py
